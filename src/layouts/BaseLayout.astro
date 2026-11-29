@@ -27,7 +27,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                 --shadow: 0 10px 30px rgba(80, 53, 33, 0.08);
                 --radius-lg: 24px;
                 --radius-md: 18px;
-                --max-width: 1120px;
+                --max-width: 1280px;
             }
 
             * {
@@ -66,32 +66,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                 max-width: var(--max-width);
                 margin: 0 auto;
                 padding: 2rem 1.25rem 4rem;
-            }
-
-            .site-header {
-                display: flex;
-                align-items: flex-end;
-                justify-content: space-between;
-                gap: 1rem;
-                padding: 1rem 0 2.25rem;
-            }
-
-            .site-brand {
-                display: inline-block;
-            }
-
-            .site-title {
-                margin: 0;
-                font-size: clamp(2.3rem, 5vw, 4rem);
-                line-height: 0.95;
-                letter-spacing: -0.04em;
-            }
-
-            .site-subtitle {
-                margin: 0.7rem 0 0;
-                max-width: 42rem;
-                color: var(--muted);
-                font-size: 1.05rem;
             }
 
             .eyebrow {
@@ -194,6 +168,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                     border-color 0.2s ease;
             }
 
+            .recipe-card--with-image {
+                display: grid;
+                grid-template-columns: clamp(10rem, 20vw, 20rem) minmax(0, 1fr);
+                align-items: start;
+                gap: 2rem;
+            }
+
             .recipe-card:hover {
                 transform: translateY(-4px);
                 box-shadow: 0 18px 40px rgba(80, 53, 33, 0.12);
@@ -221,9 +202,38 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                 line-height: 1.15;
             }
 
+            .recipe-card-image {
+                display: block;
+                width: 100%;
+                aspect-ratio: 1;
+                object-fit: cover;
+                border-radius: var(--radius-md);
+            }
+
+            .recipe-card-content {
+                min-width: 0;
+            }
+
+            .recipe-card--with-image .eyebrow {
+                font-size: 0.9rem;
+            }
+
             .recipe-card-desc {
                 margin: 0 0 1rem;
                 color: var(--muted);
+            }
+
+            .recipe-card--with-image .recipe-card-title {
+                font-size: 2.5rem;
+            }
+
+            .recipe-card--with-image .recipe-card-desc {
+                font-size: 1.3rem;
+            }
+
+            .recipe-card--with-image .recipe-meta-chip,
+            .recipe-card--with-image .tag {
+                font-size: 1.2rem;
             }
 
             .recipe-meta {
@@ -245,6 +255,24 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                 padding: 1.75rem;
             }
 
+            .recipe-hero--with-image {
+                display: grid;
+                grid-template-columns: minmax(0, 1.4fr) minmax(0, 3fr);
+                align-items: start;
+                gap: 1.75rem;
+            }
+
+            .recipe-detail-image {
+                display: block;
+                width: 100%;
+                height: auto;
+                border-radius: var(--radius-md);
+            }
+
+            .recipe-hero-content {
+                min-width: 0;
+            }
+
             .recipe-hero-top {
                 display: flex;
                 justify-content: space-between;
@@ -254,17 +282,15 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
             .recipe-body {
                 display: grid;
-                grid-template-columns: 280px 1fr;
+                grid-template-columns: 1fr;
                 gap: 1.25rem;
                 margin-top: 1.25rem;
             }
 
-            .recipe-sidebar,
             .recipe-content {
                 padding: 1.4rem;
             }
 
-            .recipe-sidebar h2,
             .recipe-content h2 {
                 margin-top: 0;
                 margin-bottom: 0.9rem;
@@ -286,16 +312,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                 padding-left: 1.2rem;
             }
 
-            .recipe-sidebar .recipe-meta {
-                margin-bottom: 1.2rem;
-                gap: 0.7rem;
-            }
-
-            .recipe-sidebar .recipe-meta-chip {
-                display: block;
-                width: fit-content;
-            }
-
             .recipe-section-label {
                 margin: 1.25rem 0 0.7rem;
                 color: var(--terracotta);
@@ -306,17 +322,15 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
             }
 
             @media (max-width: 800px) {
-                .site-header {
-                    align-items: flex-start;
-                    flex-direction: column;
-                }
-
                 .recipe-body {
                     grid-template-columns: 1fr;
                 }
 
+                .recipe-hero--with-image {
+                    grid-template-columns: 1fr;
+                }
+
                 .recipe-hero,
-                .recipe-sidebar,
                 .recipe-content,
                 .section-card,
                 .recipe-card {
@@ -327,16 +341,6 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     </head>
     <body>
         <div class="site-shell">
-            <header class="site-header">
-                <div>
-                    <span class="eyebrow">Elfira's Kitchen</span>
-                    <a class="site-brand" href={import.meta.env.BASE_URL}> </a>
-                    <p class="site-subtitle">
-                        A cozy collection of warm, healthy, and cozy recipes.
-                    </p>
-                </div>
-            </header>
-
             <slot />
         </div>
     </body>
