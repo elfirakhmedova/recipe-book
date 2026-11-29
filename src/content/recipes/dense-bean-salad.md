@@ -15,7 +15,7 @@ ingredients:
   - Optionally add tomatoes
 
 dressing:
-  - 1 packet siete taco seasoning
+  - 1 packet siete spicy taco seasoning
   - Juice of 3 limes
   - Garlic Expressions Vinaigrette Salad Dressing & Marinade
 
