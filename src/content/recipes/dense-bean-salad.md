@@ -4,21 +4,16 @@ description: A fresh, hearty bean salad perfect for meal prep and serving with l
 prepTime: 30
 cookTime: 0
 servings: 15
-tags: [salad, meal-prep, mediterranean]
+tags: [salad, meal-prep]
 
 ingredients:
-  - Cannellini beans
-  - Pinto beans
-  - Garbanzo beans
-  - Great northern beans
-  - Cilantro
+  - 4 cans of preferred beans (pinto, cannellini, garbanzo)
+  - 1 head of cilantro
   - 1 to 2 bell peppers
-  - Tomatoes
 
 dressing:
-  - Honey (optional)
-  - 3/4 packet taco seasoning
-  - Juice of 1 lime
+  - 1 packet siete taco seasoning
+  - Juice of 3 limes
   - Garlic vinaigrette
 
 instructions:
