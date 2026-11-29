@@ -330,6 +330,28 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
                     grid-template-columns: 1fr;
                 }
 
+                .recipe-card--with-image {
+                    grid-template-columns: clamp(6rem, 24vw, 8rem) minmax(0, 1fr);
+                    gap: 0.9rem;
+                }
+
+                .recipe-card--with-image .eyebrow {
+                    font-size: 0.75rem;
+                }
+
+                .recipe-card--with-image .recipe-card-title {
+                    font-size: clamp(1.25rem, 5vw, 1.5rem);
+                }
+
+                .recipe-card--with-image .recipe-card-desc {
+                    font-size: 1rem;
+                }
+
+                .recipe-card--with-image .recipe-meta-chip,
+                .recipe-card--with-image .tag {
+                    font-size: 0.85rem;
+                }
+
                 .recipe-hero,
                 .recipe-content,
                 .section-card,
