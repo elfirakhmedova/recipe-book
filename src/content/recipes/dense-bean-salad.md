@@ -17,7 +17,7 @@ ingredients:
 dressing:
   - 1 packet siete taco seasoning
   - Juice of 3 limes
-  - Garlic vinaigrette
+  - Garlic Expressions Vinaigrette Salad Dressing & Marinade
 
 instructions:
   - Drain and rinse the beans
