@@ -13,6 +13,9 @@ export async function getStaticPaths() {
 
 const { recipe } = Astro.props;
 const { title, description, image, imageAlt, prepTime, cookTime, servings, tags } = recipe.data;
+const servingsLabel = typeof servings === "number" ? `Serves ${servings}` : `Makes ${servings}`;
+const dressing = recipe.data.dressing;
+const dressingItems = dressing == null ? [] : Array.isArray(dressing) ? dressing : [dressing];
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 const imageSrc = image?.trim()
     ? `${baseUrl}/images/recipes/${image.trim()}`
@@ -45,7 +48,7 @@ const imageSrc = image?.trim()
                 <div class="recipe-meta" style="margin-top: 1.25rem;">
                     <span class="recipe-meta-chip">Prep {prepTime} min</span>
                     <span class="recipe-meta-chip">Cook {cookTime} min</span>
-                    <span class="recipe-meta-chip">Serves {servings}</span>
+                    <span class="recipe-meta-chip">{servingsLabel}</span>
                 </div>
 
                 <ul class="tag-list">
@@ -59,23 +62,33 @@ const imageSrc = image?.trim()
                 <div>
                     <p class="recipe-section-label">Ingredients</p>
                     <ul>
-                        {recipe.data.ingredients.map((item) => <li>{item}</li>)}
+                        {
+                            recipe.data.ingredients.map((item) =>
+                                item.trim() ? <li>{item}</li> : <li class="recipe-list-spacer" aria-hidden="true"></li>,
+                            )
+                        }
                     </ul>
                 </div>
 
-                <div>
-                    <p class="recipe-section-label">Dressing</p>
-                    <ul>
-                        {recipe.data.dressing.map((item) => <li>{item}</li>)}
-                    </ul>
-                </div>
+                {dressingItems.length > 0 && (
+                    <div>
+                        <p class="recipe-section-label">Dressing</p>
+                        <ul>
+                            {
+                                dressingItems.map((item) =>
+                                    item.trim() ? <li>{item}</li> : <li class="recipe-list-spacer" aria-hidden="true"></li>,
+                                )
+                            }
+                        </ul>
+                    </div>
+                )}
 
                 <div>
                     <p class="recipe-section-label">Instructions</p>
                     <ol>
                         {
                             recipe.data.instructions.map((step) => (
-                                <li>{step}</li>
+                                step.trim() ? <li>{step}</li> : <li class="recipe-list-spacer" aria-hidden="true"></li>
                             ))
                         }
                     </ol>

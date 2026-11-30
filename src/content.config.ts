@@ -10,10 +10,10 @@ const recipes = defineCollection({
         imageAlt: z.string().nullable().optional(),
         prepTime: z.number(),
         cookTime: z.number(),
-        servings: z.number(),
+        servings: z.union([z.number(), z.string().trim().min(1)]),
         tags: z.array(z.string()),
         ingredients: z.array(z.string()),
-        dressing: z.array(z.string()),
+        dressing: z.union([z.array(z.string()), z.string()]).nullable().optional(),
         instructions: z.array(z.string()),
     }),
 });

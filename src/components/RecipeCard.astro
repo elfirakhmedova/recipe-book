@@ -9,7 +9,7 @@ interface Props {
             imageAlt?: string | null;
             prepTime: number;
             cookTime: number;
-            servings: number;
+            servings: number | string;
             tags: string[];
         };
     };
@@ -18,6 +18,7 @@ interface Props {
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 const { recipe } = Astro.props as Props;
 const { title, description, image, imageAlt, prepTime, cookTime, servings, tags } = recipe.data;
+const servingsLabel = typeof servings === "number" ? `Serves ${servings}` : `Makes ${servings}`;
 const imageSrc = image?.trim()
     ? `${baseUrl}/images/recipes/${image.trim()}`
     : undefined;
@@ -48,7 +49,7 @@ const imageSrc = image?.trim()
     <div class="recipe-meta">
       <span class="recipe-meta-chip">Prep {prepTime} min</span>
       <span class="recipe-meta-chip">Cook {cookTime} min</span>
-      <span class="recipe-meta-chip">Serves {servings}</span>
+      <span class="recipe-meta-chip">{servingsLabel}</span>
     </div>
 
     <ul class="tag-list">
